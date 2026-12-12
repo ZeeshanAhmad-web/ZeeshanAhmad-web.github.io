@@ -30,13 +30,13 @@ about.html contact.html portfolio.html sketchbook.html work/*.html   Old address
    - `data-title`, `data-year`, `data-scope`, the tag text and the `alt` text
    - the three image paths
 3. Optional:
-   - `data-feat="5"` shows it on the homepage. The number sets its place in the order. Number 1 is the large top image.
+   - `data-feat="5"` shows it on the homepage. The number sets its place in the order. The homepage is a uniform grid (3 across on desktop, 2 on phones) that shows every image whole, uncropped and square-cornered, so only add pieces with the same A4 portrait proportions (2480 × 3508). Keep the total a multiple of 3 so the last row stays full. Right now it holds the 12 Whispers from the Void spreads.
    - `data-gallery="assets/img/a.jpg|assets/img/b.jpg"` adds extra images (mockups, spots, letters) to the viewer.
    - `data-also="personal"` shows it in a second section too.
    - `data-desc="..."` adds a short paragraph in the viewer.
-   - `style="object-position:50% 20%"` on the `<img>` moves the crop in the grid.
+   - `style="object-position:50% 20%"` on the `<img>` moves the crop in the section grids (the homepage never crops).
 
-Cards pair up automatically, so the layout stays balanced whatever you add or remove.
+In the section views (Game, Publishing and so on), cards pair up automatically, so the layout stays balanced whatever you add or remove.
 
 ## Sketchbook
 

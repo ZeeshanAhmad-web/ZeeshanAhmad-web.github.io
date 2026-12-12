@@ -27,7 +27,7 @@
   /* ---- grid layout and filters ---- */
   const grid = $('#grid');
   const cards = $$('.card', grid);
-  const names = { all: 'Selected work', everything: 'All work', game: 'Game & concept art', publishing: 'Publishing', product: 'Product illustration', personal: 'Personal' };
+  const names = { all: 'Whispers from the Void', everything: 'All work', game: 'Game & concept art', publishing: 'Publishing', product: 'Product illustration', personal: 'Personal' };
   const catNames = { game: 'Game & concept art', publishing: 'Publishing', product: 'Product illustration', personal: 'Personal' };
   let current = 'all';
   const hashFor = { all: '', everything: 'all-work', game: 'game', publishing: 'publishing', product: 'product', personal: 'personal' };
@@ -48,12 +48,10 @@
       c.style.order = '';
     });
     vis.forEach((c, i) => { c.style.order = i; });
-    const list = vis.slice();
-    if (cat === 'all' && list.length) {
-      const h = list.shift();
-      h.classList.add('hero');
-      h.style.gridColumn = '1 / -1';
-    }
+    /* homepage: one uniform grid, every piece the same size and shown whole */
+    const uniform = cat === 'all';
+    grid.classList.toggle('uniform', uniform);
+    const list = uniform ? [] : vis.slice();
     let flip = false;
     for (let i = 0; i < list.length; i += 2) {
       const a = list[i], b = list[i + 1];
@@ -64,6 +62,7 @@
     }
     $('#work-label').textContent = names[cat];
     $('#work-count').textContent = String(vis.length).padStart(2, '0');
+    $('#work-sub').hidden = !uniform;
     $('#reset').hidden = cat === 'all';
     $('#all-works').hidden = cat === 'everything';
   }
@@ -155,7 +154,7 @@
     }
   });
 
-  listFor('all').forEach((c, i) => arm(c, (i % 2) * 110));
+  listFor('all').forEach((c, i) => arm(c, (i % 3) * 90));
   arm(st); arm($('#rows'));
 
   /* ---- gentle parallax inside cards ---- */
@@ -163,6 +162,7 @@
   function parallax() {
     ticking = false;
     const vh = innerHeight;
+    if (grid.classList.contains('uniform')) return; /* no drift: homepage art is never cropped */
     cards.forEach(c => {
       if (c.hidden || c.classList.contains('paper')) return;
       const r = c.getBoundingClientRect();
