@@ -43,7 +43,7 @@
     const vis = listFor(cat);
     cards.forEach(c => {
       c.hidden = !vis.includes(c);
-      c.classList.remove('hero', 'wide');
+      c.classList.remove('hero', 'wide', 'solo-2', 'solo-3');
       c.style.gridColumn = '';
       c.style.order = '';
     });
@@ -51,6 +51,12 @@
     /* homepage: one uniform grid, every piece the same size and shown whole */
     const uniform = cat === 'all';
     grid.classList.toggle('uniform', uniform);
+    if (uniform && vis.length) {
+      /* a single piece left over on the last row sits centred, not stranded on the left */
+      const last = vis[vis.length - 1];
+      if (vis.length % 3 === 1) last.classList.add('solo-3');
+      if (vis.length % 2 === 1) last.classList.add('solo-2');
+    }
     const list = uniform ? [] : vis.slice();
     let flip = false;
     for (let i = 0; i < list.length; i += 2) {
@@ -190,49 +196,6 @@
       requestAnimationFrame(loop);
     })();
   }
-
-  /* ---- sketchbook strip: drifts on its own, drag or swipe to move it ---- */
-  const mq = $('#marquee'), track = $('#track');
-  let tx0 = 0, half = 0, vel = 0, dragging = false, lastX = 0, lastT = 0, hovering = false, moved = 0;
-  const drift = reduce ? 0 : 0.4;
-  const measure = () => { half = track.scrollWidth / 2; };
-  $$('img', track).forEach(im => { if (!im.complete) im.addEventListener('load', measure); });
-  addEventListener('resize', measure);
-  addEventListener('load', measure);
-  measure();
-  mq.addEventListener('pointerdown', e => {
-    if (e.button !== undefined && e.button !== 0) return;
-    dragging = true; moved = 0; vel = 0;
-    lastX = e.clientX; lastT = performance.now();
-    try { mq.setPointerCapture(e.pointerId); } catch (err) {}
-    mq.classList.add('dragging');
-  });
-  mq.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const now = performance.now(), dx = e.clientX - lastX;
-    tx0 += dx; moved += Math.abs(dx);
-    vel = dx / Math.max(1, now - lastT) * 16;
-    lastX = e.clientX; lastT = now;
-  });
-  const release = () => { if (!dragging) return; dragging = false; mq.classList.remove('dragging'); };
-  mq.addEventListener('pointerup', release);
-  mq.addEventListener('pointercancel', release);
-  mq.addEventListener('lostpointercapture', release);
-  mq.addEventListener('mouseenter', () => { hovering = true; });
-  mq.addEventListener('mouseleave', () => { hovering = false; });
-  mq.addEventListener('wheel', e => {
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); tx0 -= e.deltaX; }
-  }, { passive: false });
-  (function tick() {
-    if (!dragging) {
-      tx0 += vel; vel *= 0.94;
-      if (Math.abs(vel) < 0.05) vel = 0;
-      if (!hovering && vel === 0) tx0 -= drift;
-    }
-    if (half > 0) tx0 = ((tx0 % half) - half) % half;
-    track.style.transform = 'translate3d(' + tx0.toFixed(1) + 'px,0,0)';
-    requestAnimationFrame(tick);
-  })();
 
   /* ---- case viewer ---- */
   const dlg = $('#viewer');

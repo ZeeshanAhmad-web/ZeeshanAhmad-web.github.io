@@ -5,14 +5,15 @@ Portfolio of Zeeshan Ahmad, concept artist and illustrator. A single page site h
 ## Structure
 
 ```
-index.html                  The whole site: work grid, sketchbook, about, CV, contact
+index.html                  Homepage: thesis grid, section filters, about, CV, contact
+sketchbook.html             Sketchbook page (uniform grid of sketchbook pages)
 assets/css/style.css        All styles
-assets/js/main.js           Filters, viewer, sketchbook drag, animations
+assets/js/main.js           Filters, viewer, animations
 assets/img/                 Artwork. Each piece has a full size file (name.jpg) and a grid size file (name-800.jpg)
 assets/Zeeshan-Ahmad-CV.pdf CV for the Download CV buttons (no phone number or street address)
 assets/og.jpg               Preview image for links shared on social media
 game/ publishing/ product/ personal/   Short links that open the matching filter (zeeshanahmad.art/game)
-about.html contact.html portfolio.html sketchbook.html work/*.html   Old addresses, now redirect to the new page
+about.html contact.html portfolio.html work/*.html   Old addresses, now redirect to the new page
 404.html                    Shown for any address that does not exist
 ```
 
@@ -30,7 +31,7 @@ about.html contact.html portfolio.html sketchbook.html work/*.html   Old address
    - `data-title`, `data-year`, `data-scope`, the tag text and the `alt` text
    - the three image paths
 3. Optional:
-   - `data-feat="5"` shows it on the homepage. The number sets its place in the order. The homepage is a uniform grid (3 across on desktop, 2 on phones) that shows every image whole, uncropped and square-cornered, so only add pieces with the same A4 portrait proportions (2480 × 3508). Keep the total a multiple of 3 so the last row stays full. Right now it holds the 12 Whispers from the Void spreads.
+   - `data-feat="5"` shows it on the homepage. The number sets its place in the order. The homepage is a uniform grid (3 across, 2 on small phones) that shows every image whole, uncropped and square-cornered, so only add pieces with the same A4 portrait proportions (2480 × 3508). If one piece is left alone on the last row it is centred automatically. The title shows on hover (under each piece on phones). Right now it holds the 13 Whispers from the Void spreads.
    - `data-gallery="assets/img/a.jpg|assets/img/b.jpg"` adds extra images (mockups, spots, letters) to the viewer.
    - `data-also="personal"` shows it in a second section too.
    - `data-desc="..."` adds a short paragraph in the viewer.
@@ -40,7 +41,11 @@ In the section views (Game, Publishing and so on), cards pair up automatically, 
 
 ## Sketchbook
 
-Images are listed inside `<div class="track" id="track">`. The list appears twice so the strip can loop: add or remove each image in both halves.
+Pages are listed inside `<div class="sk-grid">` in `sketchbook.html`. Add or remove one `<img>` per page. Scans should be on white paper, roughly 600 × 760.
+
+## After changing the CSS or JS
+
+`index.html` and `sketchbook.html` load `style.css?v=...` and `main.js?v=...`. Change that `v=` value (for example to today's date) whenever you edit the CSS or JS, so visitors' browsers fetch the new files instead of an old saved copy.
 
 ## Old files you can delete
 
