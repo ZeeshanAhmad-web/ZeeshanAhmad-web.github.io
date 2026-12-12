@@ -196,21 +196,60 @@
     })();
   }
 
-  /* ---- case viewer ---- */
+  /* ---- piece page: the artwork, then mockups and extras, then process ----
+     data-extra on a card lists its extra images: kind~grid image~full image~width~height~label,
+     separated by |. kind "m" = mockups and finished extras, kind "p" = process.
+     They are laid out in rows of 3 (2 on small phones) like the grid; tap one to see it large. */
   const dlg = $('#viewer');
-  const fig = $('#v-fig');
   const vimg = $('#v-img');
-  const thumbs = $('#v-thumbs');
+  const extra = $('#v-extra');
+  const zoom = $('#v-zoom'), zimg = $('img', zoom);
   let order = [], idx = 0;
-  function swapTo(src, alt) {
-    vimg.src = src; vimg.alt = alt || '';
-    fig.classList.remove('swap'); void fig.offsetWidth; fig.classList.add('swap');
+  const parse = str => (str || '').split('|').filter(Boolean).map(x => {
+    const [kind, src, full, w, h, label] = x.split('~');
+    return { kind, src, full, w: +w || 1, h: +h || 1, label };
+  });
+  function openZoom(it) { zimg.src = it.full; zimg.alt = it.label; zoom.hidden = false; $('#v-zoom-close').focus(); }
+  function closeZoom() { zoom.hidden = true; zimg.removeAttribute('src'); }
+  function rowsOf(items) {
+    const per = small.matches ? 2 : 3;
+    const avg = items.reduce((t, it) => t + it.w / it.h, 0) / items.length;
+    for (let i = 0; i < items.length; i += per) {
+      const set = items.slice(i, i + per);
+      const row = document.createElement('div');
+      row.className = 'jrow';
+      const sum = set.reduce((t, it) => t + it.w / it.h, 0) + (per - set.length) * avg;
+      set.forEach(it => {
+        const r = it.w / it.h;
+        const f = document.createElement('figure');
+        f.className = 'x-item';
+        f.style.flex = set.length === per ? r.toFixed(4) + ' 1 0%' : '0 0 calc((100% - ' + (per - 1) + ' * var(--g)) * ' + (r / sum).toFixed(5) + ')';
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'x-open'; b.setAttribute('aria-label', 'View larger: ' + it.label);
+        const im = document.createElement('img');
+        im.src = it.src; im.alt = it.label; im.width = it.w; im.height = it.h; im.loading = 'lazy'; im.decoding = 'async';
+        b.appendChild(im);
+        b.addEventListener('click', () => openZoom(it));
+        const cap = document.createElement('figcaption');
+        cap.textContent = it.label;
+        f.append(b, cap);
+        row.appendChild(f);
+      });
+      extra.appendChild(row);
+    }
+  }
+  function section(title, items) {
+    if (!items.length) return;
+    const h = document.createElement('h3');
+    h.className = 'x-head'; h.textContent = title;
+    extra.appendChild(h);
+    rowsOf(items);
   }
   function show(i) {
     idx = (i + order.length) % order.length;
     const c = order[idx], d = c.dataset, img = c.querySelector('img');
-    const srcs = [img.dataset.full || img.getAttribute('src')].concat(d.gallery ? d.gallery.split('|') : []);
-    swapTo(srcs[0], img.alt);
+    vimg.src = img.dataset.full || img.getAttribute('src');
+    vimg.alt = img.alt;
     $('#v-title').textContent = d.title;
     $('#v-t').textContent = d.title;
     $('#v-y').textContent = d.year || '';
@@ -219,23 +258,11 @@
     $('#v-s').textContent = d.scope;
     const desc = $('#v-d');
     desc.hidden = !d.desc; desc.textContent = d.desc || '';
-    thumbs.textContent = '';
-    thumbs.hidden = srcs.length < 2;
-    if (srcs.length > 1) {
-      srcs.forEach((src, k) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.setAttribute('aria-label', 'Show image ' + (k + 1) + ' of ' + srcs.length);
-        b.setAttribute('aria-pressed', k === 0 ? 'true' : 'false');
-        const t = document.createElement('img'); t.src = src; t.alt = '';
-        b.appendChild(t);
-        b.addEventListener('click', () => {
-          $$('button', thumbs).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-          swapTo(src, img.alt);
-        });
-        thumbs.appendChild(b);
-      });
-    }
+    extra.textContent = '';
+    const items = parse(d.extra);
+    section('Mockups and more from this project', items.filter(x => x.kind === 'm'));
+    section('Process', items.filter(x => x.kind === 'p'));
+    dlg.scrollTop = 0;
   }
   function openViewer(card) {
     order = listFor(current);
@@ -244,22 +271,21 @@
     dlg.scrollTop = 0;
     document.documentElement.classList.add('locked');
   }
-  function closeViewer() {
-    if (!dlg.open) return;
-    if (reduce) { dlg.close(); return; }
-    dlg.classList.add('closing');
-    dlg.addEventListener('animationend', () => { dlg.classList.remove('closing'); dlg.close(); }, { once: true });
-  }
+  function closeViewer() { closeZoom(); if (dlg.open) dlg.close(); }
   cards.forEach(c => $('.hit', c).addEventListener('click', () => openViewer(c)));
   $('#v-close').addEventListener('click', closeViewer);
   $('#v-prev').addEventListener('click', () => show(idx - 1));
   $('#v-next').addEventListener('click', () => show(idx + 1));
-  dlg.addEventListener('cancel', e => { e.preventDefault(); closeViewer(); });
+  $('#v-zoom-close').addEventListener('click', closeZoom);
+  zoom.addEventListener('click', e => { if (e.target === zoom) closeZoom(); });
+  dlg.addEventListener('cancel', e => { e.preventDefault(); if (!zoom.hidden) closeZoom(); else closeViewer(); });
   dlg.addEventListener('close', () => document.documentElement.classList.remove('locked'));
   dlg.addEventListener('keydown', e => {
+    if (!zoom.hidden) return;
     if (e.key === 'ArrowRight') show(idx + 1);
     if (e.key === 'ArrowLeft') show(idx - 1);
   });
+  (small.addEventListener ? small.addEventListener.bind(small, 'change') : small.addListener.bind(small))(() => { if (dlg.open) { const y = dlg.scrollTop; show(idx); dlg.scrollTop = y; } });
 
   /* ---- copy email ---- */
   const copyBtn = $('#copy');

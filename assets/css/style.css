@@ -311,3 +311,44 @@ body{margin:0}
   .work-head{flex-wrap:wrap}
   .work-sub{text-align:left;width:100%;order:3;margin-top:-6px}
 }
+
+/* ---------- Sharp UI everywhere: no rounded shapes ---------- */
+*,*::before,*::after{border-radius:0 !important}
+
+/* ---------- Top right socials as icons ---------- */
+.socials-links{gap:6px}
+.socials-links a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);color:var(--fg);transition:color .2s ease,border-color .2s ease}
+.socials-links a:hover{color:var(--accent);border-color:var(--accent)}
+.socials-links svg{width:18px;height:18px;display:block}
+
+/* ---------- CV: the download sits right next to the heading ---------- */
+.cv-head{justify-content:flex-start;align-items:center;gap:14px 24px}
+
+/* ---------- Piece page ---------- */
+dialog.viewer[open],dialog.viewer.closing{animation:none}
+.v-fig.swap img{animation:none}
+.v-wrap{padding-top:0}
+.v-bar{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  padding-block:calc(10px + env(safe-area-inset-top, 0px)) 10px;background:var(--bg);border-bottom:1px solid var(--line)}
+.v-nav{display:flex;gap:8px}
+.v-bar .v-back{font-weight:600;padding:0 20px;background:var(--ink);color:var(--on-ink);border-color:var(--ink)}
+.v-bar .v-back:hover{background:var(--surface);color:var(--fg);border-color:var(--fg)}
+.v-fig{border-radius:0}
+.v-extra{display:flex;flex-direction:column;gap:var(--g)}
+.v-extra:empty{display:none}
+.x-head{font-size:13px;font-weight:500;color:var(--fg);padding-top:clamp(20px,3vw,40px);border-top:1px solid var(--line);margin-top:8px;padding-bottom:4px}
+.v-extra .x-head:first-child{margin-top:0}
+.x-item{margin:0;min-width:0;display:flex;flex-direction:column;gap:6px}
+.x-open{display:block;width:100%;padding:0;border:0;background:var(--surface);cursor:zoom-in}
+.x-open img{display:block;width:100%;height:auto}
+.x-open:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.x-item figcaption{font-size:12px;color:var(--muted)}
+.v-zoom{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
+  padding:calc(64px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));background:rgba(10,10,12,.95)}
+.v-zoom[hidden]{display:none !important}
+.v-zoom img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+#v-zoom-close{position:absolute;top:calc(12px + env(safe-area-inset-top, 0px));left:16px;min-height:44px;padding:0 20px;
+  border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+#v-zoom-close:hover{background:#fff;color:#000}
+@media (max-width:720px){ .v-bar button{min-height:44px} }
+.v-bar button:focus:not(:focus-visible){outline:none}

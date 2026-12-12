@@ -7,7 +7,7 @@ Portfolio of Zeeshan Ahmad, concept artist and illustrator. A single page site h
 ```
 index.html                  The whole site: Home (thesis), Publishing, Personal, about, CV, contact
 assets/css/style.css        All styles
-assets/js/main.js           Filters, viewer, animations
+assets/js/main.js           Section layout, piece pages (artwork, mockups, process), menu
 assets/img/                 Artwork. Each piece has a full size file (name.jpg) and a grid size file (name-800.jpg)
 assets/Zeeshan-Ahmad-CV.pdf CV for the Download CV buttons (no phone number or street address)
 assets/og.jpg               Preview image for links shared on social media
@@ -33,7 +33,8 @@ about.html contact.html portfolio.html sketchbook.html work/*.html   Old address
 3. Optional:
    - `data-feat="5"` shows it on Home. The number sets its place in the order. Home is the Whispers from the Void spreads, 3 per row.
    - `data-major="Book covers"` on the first card of a group puts a large heading above it; `data-label="Dagon"` puts a small one. They show on Publishing and All work, not on Home.
-   - `data-gallery="assets/img/a.jpg|assets/img/b.jpg"` adds extra images (mockups, spots, letters) to the viewer.
+   - `data-extra="..."` adds images under the artwork on its page. Each image is `kind~grid image~full image~width~height~label`, separated by `|`. Kind `m` goes under "Mockups and more from this project" (mockups, spots, letters), kind `p` under "Process" (thumbnails, sketches, value and color studies). Width and height are the pixel size of the grid image. Example: `m~assets/img/process/my-piece-p1-s.jpg~assets/img/process/my-piece-p1.jpg~900~600~Mockup|p~assets/img/process/my-piece-p2-s.jpg~assets/img/process/my-piece-p2.jpg~900~640~Thumbnails`
+     Process images live in `assets/img/process/`: `name.jpg` (about 1800px, shown when someone taps the image) and `name-s.jpg` (about 900px, shown in the rows).
    - `data-desc="..."` adds a short paragraph in the viewer.
 
 Every section shows rows of 3 (2 on small phones). Pieces in a row share one height and are never cropped; a short last row stays the same size and is centred. The title shows on hover (under each piece on phones).
