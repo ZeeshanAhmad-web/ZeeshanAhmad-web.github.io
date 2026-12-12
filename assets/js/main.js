@@ -24,60 +24,79 @@
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => moveTo(active));
   moveTo(active);
 
-  /* ---- grid layout and filters ---- */
+  /* ---- grid layout and filters ----
+     Every view is laid out in rows of 3 (2 on small phones). Pieces in a row share one
+     height and are shown whole: widths follow each image's proportions, nothing is cropped.
+     Cards with the same data-group stay together and each group starts a new row, so
+     a story's spots sit in their own row under its spreads. On Publishing and All work,
+     data-major / data-label on the first card of a group adds a heading above it. */
   const grid = $('#grid');
   const cards = $$('.card', grid);
-  const names = { all: 'Whispers from the Void', everything: 'All work', game: 'Game & concept art', publishing: 'Publishing', product: 'Product illustration', personal: 'Personal' };
-  const catNames = { game: 'Game & concept art', publishing: 'Publishing', product: 'Product illustration', personal: 'Personal' };
+  const names = { all: 'Whispers from the Void', everything: 'All work', publishing: 'Publishing', personal: 'Personal' };
+  const catNames = { publishing: 'Publishing', personal: 'Personal' };
   let current = 'all';
-  const hashFor = { all: '', everything: 'all-work', game: 'game', publishing: 'publishing', product: 'product', personal: 'personal' };
+  const hashFor = { all: '', everything: 'all-work', publishing: 'publishing', personal: 'personal' };
   const fromHash = h => (h === 'all-work' ? 'everything' : (h in hashFor && h !== 'all' ? h : null));
+  const small = matchMedia('(max-width: 600px)');
 
   function listFor(cat) {
     if (cat === 'all') return cards.filter(c => c.dataset.feat).sort((a, b) => a.dataset.feat - b.dataset.feat);
     if (cat === 'everything') return cards.slice();
-    return cards.filter(c => c.dataset.cat === cat).concat(cards.filter(c => c.dataset.also === cat));
+    return cards.filter(c => c.dataset.cat === cat);
+  }
+  const ratio = c => { const im = c.querySelector('img'); return (+im.getAttribute('width') || 1) / (+im.getAttribute('height') || 1); };
+  function heading(text, kind) {
+    const d = document.createElement('div');
+    d.className = 'jlabel ' + kind;
+    d.textContent = text;
+    return d;
   }
 
   function layout(cat) {
     const vis = listFor(cat);
-    cards.forEach(c => {
-      c.hidden = !vis.includes(c);
-      c.classList.remove('hero', 'wide', 'solo-2', 'solo-3');
-      c.style.gridColumn = '';
-      c.style.order = '';
+    $$('.jrow, .jlabel', grid).forEach(el => el.remove());
+    cards.forEach(c => { grid.appendChild(c); c.hidden = !vis.includes(c); c.style.flex = ''; });
+    const per = small.matches ? 2 : 3;
+    const labels = cat !== 'all';
+    const groups = [];
+    vis.forEach(c => {
+      const key = cat === 'all' ? 'home' : (c.dataset.group || 'misc');
+      if (!groups.length || groups[groups.length - 1].key !== key) groups.push({ key, items: [] });
+      groups[groups.length - 1].items.push(c);
     });
-    vis.forEach((c, i) => { c.style.order = i; });
-    /* homepage: one uniform grid, every piece the same size and shown whole */
-    const uniform = cat === 'all';
-    grid.classList.toggle('uniform', uniform);
-    if (uniform && vis.length) {
-      /* a single piece left over on the last row sits centred, not stranded on the left */
-      const last = vis[vis.length - 1];
-      if (vis.length % 3 === 1) last.classList.add('solo-3');
-      if (vis.length % 2 === 1) last.classList.add('solo-2');
-    }
-    const list = uniform ? [] : vis.slice();
-    let flip = false;
-    for (let i = 0; i < list.length; i += 2) {
-      const a = list[i], b = list[i + 1];
-      if (!b) { a.classList.add('wide'); a.style.gridColumn = '1 / -1'; break; }
-      a.style.gridColumn = 'span ' + (flip ? 4 : 6);
-      b.style.gridColumn = 'span ' + (flip ? 6 : 4);
-      flip = !flip;
-    }
+    const frag = document.createDocumentFragment();
+    groups.forEach(g => {
+      const first = g.items[0];
+      if (labels && first.dataset.major) frag.appendChild(heading(first.dataset.major, 'major'));
+      if (labels && first.dataset.label) frag.appendChild(heading(first.dataset.label, 'minor'));
+      const avg = g.items.reduce((s, c) => s + ratio(c), 0) / g.items.length;
+      for (let i = 0; i < g.items.length; i += per) {
+        const items = g.items.slice(i, i + per);
+        const row = document.createElement('div');
+        row.className = 'jrow';
+        if (items.length === per) {
+          items.forEach(c => { c.style.flex = ratio(c).toFixed(4) + ' 1 0%'; });
+        } else {
+          /* a short last row keeps the size of the rows above it and sits centred */
+          const sum = items.reduce((s, c) => s + ratio(c), 0) + (per - items.length) * avg;
+          items.forEach(c => { c.style.flex = '0 0 calc((100% - ' + (per - 1) + ' * var(--g)) * ' + (ratio(c) / sum).toFixed(5) + ')'; });
+        }
+        items.forEach(c => row.appendChild(c));
+        frag.appendChild(row);
+      }
+    });
+    grid.appendChild(frag);
     $('#work-label').textContent = names[cat];
     $('#work-count').textContent = String(vis.length).padStart(2, '0');
-    $('#work-sub').hidden = !uniform;
+    $('#work-sub').hidden = cat !== 'all';
     $('#reset').hidden = cat === 'all';
     $('#all-works').hidden = cat === 'everything';
   }
+  small.addEventListener ? small.addEventListener('change', () => layout(current)) : small.addListener(() => layout(current));
 
   function setFilter(cat, opts = {}) {
     if (!names[cat]) cat = 'all';
-    const run = () => layout(cat);
-    if (!opts.instant && !reduce && cat !== current && document.startViewTransition) document.startViewTransition(run);
-    else run();
+    layout(cat);
     current = cat;
     active = links.find(l => l.dataset.filter === cat) || links[0];
     moveTo(active);
@@ -160,27 +179,7 @@
     }
   });
 
-  listFor('all').forEach((c, i) => arm(c, (i % 3) * 90));
   arm(st); arm($('#rows'));
-
-  /* ---- gentle parallax inside cards ---- */
-  let ticking = false;
-  function parallax() {
-    ticking = false;
-    const vh = innerHeight;
-    if (grid.classList.contains('uniform')) return; /* no drift: homepage art is never cropped */
-    cards.forEach(c => {
-      if (c.hidden || c.classList.contains('paper')) return;
-      const r = c.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > vh) return;
-      const p = (r.top + r.height / 2 - vh / 2) / vh;
-      c.querySelector('img').style.setProperty('--py', (p * -r.height * 0.05).toFixed(1) + 'px');
-    });
-  }
-  if (!reduce) {
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(parallax); } }, { passive: true });
-    parallax();
-  }
 
   /* ---- follow cursor over artwork ---- */
   if (!reduce && matchMedia('(hover: hover) and (pointer: fine)').matches) {

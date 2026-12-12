@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=Noto+Nastaliq+Urdu:wght@500&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=20261212-2">
+<link rel="stylesheet" href="assets/css/style.css?v=20261212-3">
 <link rel="preload" as="image" href="assets/img/thesis-dagon-1-800.jpg" imagesrcset="assets/img/thesis-dagon-1-800.jpg 848w, assets/img/thesis-dagon-1.jpg 1414w" imagesizes="(max-width: 720px) 50vw, 33vw">
 <script>try{if(sessionStorage.getItem('za-intro'))document.documentElement.classList.add('seen');sessionStorage.setItem('za-intro','1')}catch(e){}</script>
 </head>
@@ -36,11 +36,8 @@
 <nav class="pillnav" aria-label="Main">
   <span class="pill-ind" aria-hidden="true"></span>
   <a href="#top" data-filter="all">Home</a>
-  <a href="#game" data-filter="game">Game</a>
   <a href="#publishing" data-filter="publishing">Publishing</a>
-  <a href="#product" data-filter="product">Product</a>
   <a href="#personal" data-filter="personal">Personal</a>
-  <a href="sketchbook.html">Sketchbook</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
 </nav>
@@ -48,13 +45,10 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
 <nav class="sheet" id="sheet" aria-label="Menu">
   <a href="#top" data-filter="all" style="--i:0">Home</a>
-  <a href="#game" data-filter="game" style="--i:1">Game</a>
-  <a href="#publishing" data-filter="publishing" style="--i:2">Publishing</a>
-  <a href="#product" data-filter="product" style="--i:3">Product</a>
-  <a href="#personal" data-filter="personal" style="--i:4">Personal</a>
-  <a href="sketchbook.html" style="--i:5">Sketchbook</a>
-  <a href="#about" style="--i:6">About</a>
-  <a href="#contact" style="--i:7">Contact</a>
+  <a href="#publishing" data-filter="publishing" style="--i:1">Publishing</a>
+  <a href="#personal" data-filter="personal" style="--i:2">Personal</a>
+  <a href="#about" style="--i:3">About</a>
+  <a href="#contact" style="--i:4">Contact</a>
 </nav>
 
 <header class="wrap top" id="top">
@@ -80,250 +74,260 @@
     <button class="reset" id="reset" type="button" hidden>Back to home</button>
   </div>
   <div class="grid" id="grid">
-    <article class="card" data-cat="publishing" data-feat="1" data-title="Dagon I" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-dagon-1">
-      <img src="assets/img/thesis-dagon-1-800.jpg" srcset="assets/img/thesis-dagon-1-800.jpg 848w, assets/img/thesis-dagon-1.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-dagon-1.jpg" alt="Dagon rising from a blood red sea, reaching toward a tiny drifting boat" width="848" height="1200" loading="eager" fetchpriority="high" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="1" data-group="dagon" data-major="Whispers from the Void" data-label="Dagon" data-title="Dagon I" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-dagon-1-800.jpg" srcset="assets/img/thesis-dagon-1-800.jpg 848w, assets/img/thesis-dagon-1.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-dagon-1.jpg" alt="Dagon rising from a blood red sea, reaching toward a tiny drifting boat" width="848" height="1200" loading="eager" decoding="async">
       <div class="tags"><span class="tag tag-title">Dagon I</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open Dagon I"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="2" data-title="Dagon II" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-dagon-2">
-      <img src="assets/img/thesis-dagon-2-800.jpg" srcset="assets/img/thesis-dagon-2-800.jpg 848w, assets/img/thesis-dagon-2.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-dagon-2.jpg" alt="A lone figure with a torch before a carved monolith under a full moon" width="848" height="1200" loading="eager" fetchpriority="high" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="2" data-group="dagon" data-title="Dagon II" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-dagon-2-800.jpg" srcset="assets/img/thesis-dagon-2-800.jpg 848w, assets/img/thesis-dagon-2.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-dagon-2.jpg" alt="A lone figure with a torch before a carved monolith under a full moon" width="848" height="1200" loading="eager" decoding="async">
       <div class="tags"><span class="tag tag-title">Dagon II</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open Dagon II"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="3" data-title="Dagon III" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-dagon-3">
-      <img src="assets/img/thesis-dagon-3-800.jpg" srcset="assets/img/thesis-dagon-3-800.jpg 848w, assets/img/thesis-dagon-3.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-dagon-3.jpg" alt="Tentacles coiling around a house with one lit window under a red sky" width="848" height="1200" loading="eager" fetchpriority="high" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="3" data-group="dagon" data-title="Dagon III" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-dagon-3-800.jpg" srcset="assets/img/thesis-dagon-3-800.jpg 848w, assets/img/thesis-dagon-3.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-dagon-3.jpg" alt="Tentacles coiling around a house with one lit window under a red sky" width="848" height="1200" loading="eager" decoding="async">
       <div class="tags"><span class="tag tag-title">Dagon III</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open Dagon III"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="4" data-title="The Music of Erich Zann I" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-zann-1">
-      <img src="assets/img/thesis-zann-1-800.jpg" srcset="assets/img/thesis-zann-1-800.jpg 848w, assets/img/thesis-zann-1.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-zann-1.jpg" alt="A narrow moonlit street of leaning houses" width="848" height="1200" loading="eager" decoding="async">
+    <article class="card" data-cat="publishing" data-group="dagon-spots" data-title="Dagon: The Amulet" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-dagon-spot-1-800.jpg" srcset="assets/img/thesis-dagon-spot-1-800.jpg 900w, assets/img/thesis-dagon-spot-1.jpg 1022w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-dagon-spot-1.jpg" alt="A cracked teal stone amulet carved with a slit-pupilled eye, hanging from a rope" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Dagon: The Amulet</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Dagon: The Amulet"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="dagon-spots" data-title="Dagon: Morphine" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-dagon-spot-2-800.jpg" srcset="assets/img/thesis-dagon-spot-2-800.jpg 900w, assets/img/thesis-dagon-spot-2.jpg 1022w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-dagon-spot-2.jpg" alt="A corked glass bottle of red morphine with a hand-lettered label" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Dagon: Morphine</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Dagon: Morphine"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="dagon-spots" data-title="Dagon: The Chart" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-dagon-spot-3-800.jpg" srcset="assets/img/thesis-dagon-spot-3-800.jpg 900w, assets/img/thesis-dagon-spot-3.jpg 1022w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-dagon-spot-3.jpg" alt="A torn, stained sea chart with an island outlined and a route marked in red" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Dagon: The Chart</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Dagon: The Chart"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-feat="4" data-group="zann" data-label="The Music of Erich Zann" data-title="The Music of Erich Zann I" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-zann-1-800.jpg" srcset="assets/img/thesis-zann-1-800.jpg 848w, assets/img/thesis-zann-1.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-zann-1.jpg" alt="A narrow moonlit street of leaning houses" width="848" height="1200" loading="eager" decoding="async">
       <div class="tags"><span class="tag tag-title">The Music of Erich Zann I</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Music of Erich Zann I"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="5" data-title="The Music of Erich Zann II" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-zann-2">
-      <img src="assets/img/thesis-zann-2-800.jpg" srcset="assets/img/thesis-zann-2-800.jpg 848w, assets/img/thesis-zann-2.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-zann-2.jpg" alt="A shadowed attic room with a chair, a curtained window and a fallen viol" width="848" height="1200" loading="eager" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="5" data-group="zann" data-title="The Music of Erich Zann II" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-zann-2-800.jpg" srcset="assets/img/thesis-zann-2-800.jpg 848w, assets/img/thesis-zann-2.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-zann-2.jpg" alt="A shadowed attic room with a chair, a curtained window and a fallen viol" width="848" height="1200" loading="eager" decoding="async">
       <div class="tags"><span class="tag tag-title">The Music of Erich Zann II</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Music of Erich Zann II"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="6" data-title="The Music of Erich Zann III" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-zann-3">
-      <img src="assets/img/thesis-zann-3-800.jpg" srcset="assets/img/thesis-zann-3-800.jpg 848w, assets/img/thesis-zann-3.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-zann-3.jpg" alt="A dark figure in a candlelit window set in a wall of swirling blue night" width="848" height="1200" loading="eager" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="6" data-group="zann" data-title="The Music of Erich Zann III" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-zann-3-800.jpg" srcset="assets/img/thesis-zann-3-800.jpg 848w, assets/img/thesis-zann-3.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-zann-3.jpg" alt="A dark figure in a candlelit window set in a wall of swirling blue night" width="848" height="1200" loading="eager" decoding="async">
       <div class="tags"><span class="tag tag-title">The Music of Erich Zann III</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Music of Erich Zann III"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="7" data-title="The Cats of Ulthar I" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-cats-1">
-      <img src="assets/img/thesis-cats-1-800.jpg" srcset="assets/img/thesis-cats-1-800.jpg 848w, assets/img/thesis-cats-1.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-cats-1.jpg" alt="Two glowing eyes in a dark, smoky sky above the rooftops of Ulthar" width="848" height="1200" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-group="zann-spots" data-title="The Music of Erich Zann: The Viol" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-zann-spot-1-800.jpg" srcset="assets/img/thesis-zann-spot-1-800.jpg 900w, assets/img/thesis-zann-spot-1.jpg 1000w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-zann-spot-1.jpg" alt="A worn wooden viol lying at an angle" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Music of Erich Zann: The Viol</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Music of Erich Zann: The Viol"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="zann-spots" data-title="The Music of Erich Zann: Manuscripts" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-zann-spot-2-800.jpg" srcset="assets/img/thesis-zann-spot-2-800.jpg 900w, assets/img/thesis-zann-spot-2.jpg 1000w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-zann-spot-2.jpg" alt="Torn manuscript pages tumbling in a loose column" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Music of Erich Zann: Manuscripts</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Music of Erich Zann: Manuscripts"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="zann-spots" data-title="The Music of Erich Zann: Candles" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-zann-spot-3-800.jpg" srcset="assets/img/thesis-zann-spot-3-800.jpg 900w, assets/img/thesis-zann-spot-3.jpg 1000w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-zann-spot-3.jpg" alt="Two melted candles in brass holders pooling wax" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Music of Erich Zann: Candles</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Music of Erich Zann: Candles"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-feat="7" data-group="cats" data-label="The Cats of Ulthar" data-title="The Cats of Ulthar I" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-cats-1-800.jpg" srcset="assets/img/thesis-cats-1-800.jpg 848w, assets/img/thesis-cats-1.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-cats-1.jpg" alt="Two glowing eyes in a dark, smoky sky above the rooftops of Ulthar" width="848" height="1200" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The Cats of Ulthar I</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Cats of Ulthar I"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="8" data-title="The Cats of Ulthar II" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-cats-2">
-      <img src="assets/img/thesis-cats-2-800.jpg" srcset="assets/img/thesis-cats-2-800.jpg 848w, assets/img/thesis-cats-2.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-cats-2.jpg" alt="A procession of cats moving toward a crooked cottage with one lit window" width="848" height="1200" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="8" data-group="cats" data-title="The Cats of Ulthar II" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-cats-2-800.jpg" srcset="assets/img/thesis-cats-2-800.jpg 848w, assets/img/thesis-cats-2.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-cats-2.jpg" alt="A procession of cats moving toward a crooked cottage with one lit window" width="848" height="1200" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The Cats of Ulthar II</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Cats of Ulthar II"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="9" data-title="The Cats of Ulthar III" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-cats-3">
-      <img src="assets/img/thesis-cats-3-800.jpg" srcset="assets/img/thesis-cats-3-800.jpg 848w, assets/img/thesis-cats-3.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-cats-3.jpg" alt="Bones on the floor of a ruined room, swarmed by beetles in the half light" width="848" height="1200" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="9" data-group="cats" data-title="The Cats of Ulthar III" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-cats-3-800.jpg" srcset="assets/img/thesis-cats-3-800.jpg 848w, assets/img/thesis-cats-3.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-cats-3.jpg" alt="Bones on the floor of a ruined room, swarmed by beetles in the half light" width="848" height="1200" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The Cats of Ulthar III</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Cats of Ulthar III"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="10" data-title="The Outsider I" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-outsider-1">
-      <img src="assets/img/thesis-outsider-1-800.jpg" srcset="assets/img/thesis-outsider-1-800.jpg 848w, assets/img/thesis-outsider-1.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-outsider-1.jpg" alt="A figure with a torch at the foot of a tower of crumbling bookshelves" width="848" height="1200" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-group="cats-spots" data-title="The Cats of Ulthar: Paw Prints" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-cats-spot-1-800.jpg" srcset="assets/img/thesis-cats-spot-1-800.jpg 900w, assets/img/thesis-cats-spot-1.jpg 1400w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-cats-spot-1.jpg" alt="A trail of small muddy paw prints" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Cats of Ulthar: Paw Prints</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Cats of Ulthar: Paw Prints"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="cats-spots" data-title="The Cats of Ulthar: The Cage" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-cats-spot-2-800.jpg" srcset="assets/img/thesis-cats-spot-2-800.jpg 900w, assets/img/thesis-cats-spot-2.jpg 1400w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-cats-spot-2.jpg" alt="A rusted iron cage hanging from a chain, with scraps of fur caught in it" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Cats of Ulthar: The Cage</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Cats of Ulthar: The Cage"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="cats-spots" data-title="The Cats of Ulthar: Shadow Cat" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-cats-spot-3-800.jpg" srcset="assets/img/thesis-cats-spot-3-800.jpg 900w, assets/img/thesis-cats-spot-3.jpg 1400w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-cats-spot-3.jpg" alt="A black cat dissolving into smoke as it walks" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Cats of Ulthar: Shadow Cat</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Cats of Ulthar: Shadow Cat"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-feat="10" data-group="outsider" data-label="The Outsider" data-title="The Outsider I" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-outsider-1-800.jpg" srcset="assets/img/thesis-outsider-1-800.jpg 848w, assets/img/thesis-outsider-1.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-outsider-1.jpg" alt="A figure with a torch at the foot of a tower of crumbling bookshelves" width="848" height="1200" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The Outsider I</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Outsider I"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="11" data-title="The Outsider II" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-outsider-2">
-      <img src="assets/img/thesis-outsider-2-800.jpg" srcset="assets/img/thesis-outsider-2-800.jpg 848w, assets/img/thesis-outsider-2.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-outsider-2.jpg" alt="A churchyard and spire seen through the broken bars of a window" width="848" height="1200" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="11" data-group="outsider" data-title="The Outsider II" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-outsider-2-800.jpg" srcset="assets/img/thesis-outsider-2-800.jpg 848w, assets/img/thesis-outsider-2.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-outsider-2.jpg" alt="A churchyard and spire seen through the broken bars of a window" width="848" height="1200" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The Outsider II</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Outsider II"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="12" data-title="The Outsider III" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-outsider-3">
-      <img src="assets/img/thesis-outsider-3-800.jpg" srcset="assets/img/thesis-outsider-3-800.jpg 848w, assets/img/thesis-outsider-3.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-outsider-3.jpg" alt="A dark figure in a pale hall of shrieking, fleeing guests" width="848" height="1200" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-feat="12" data-group="outsider" data-title="The Outsider III" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-outsider-3-800.jpg" srcset="assets/img/thesis-outsider-3-800.jpg 848w, assets/img/thesis-outsider-3.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-outsider-3.jpg" alt="A dark figure in a pale hall of shrieking, fleeing guests" width="848" height="1200" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The Outsider III</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Outsider III"></button>
     </article>
-    <article class="card" data-cat="publishing" data-feat="13" data-title="Azathoth" data-year="2026" data-scope="Interior illustration · Whispers from the Void" style="view-transition-name:c-thesis-azathoth">
-      <img src="assets/img/thesis-azathoth-800.jpg" srcset="assets/img/thesis-azathoth-800.jpg 848w, assets/img/thesis-azathoth.jpg 1414w" sizes="(max-width: 600px) 50vw, (max-width: 1720px) 33vw, 570px" data-full="assets/img/thesis-azathoth.jpg" alt="Pale, finned shapes drifting down a vast dark slope under a starry void, in black and white, dissolving into the white page" width="848" height="1200" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-group="outsider-spots" data-title="The Outsider: Hollow Tree" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-outsider-spot-1-800.jpg" srcset="assets/img/thesis-outsider-spot-1-800.jpg 900w, assets/img/thesis-outsider-spot-1.jpg 1400w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-outsider-spot-1.jpg" alt="A thin dead tree with branches reaching up and a starry void in its hollow" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Outsider: Hollow Tree</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Outsider: Hollow Tree"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="outsider-spots" data-title="The Outsider: Ghouls on the Wind" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-outsider-spot-2-800.jpg" srcset="assets/img/thesis-outsider-spot-2-800.jpg 900w, assets/img/thesis-outsider-spot-2.jpg 1400w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-outsider-spot-2.jpg" alt="Two shadowy ghouls riding the wind" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Outsider: Ghouls on the Wind</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Outsider: Ghouls on the Wind"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="outsider-spots" data-title="The Outsider: Gilded Frame" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-outsider-spot-3-800.jpg" srcset="assets/img/thesis-outsider-spot-3-800.jpg 900w, assets/img/thesis-outsider-spot-3.jpg 1400w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-outsider-spot-3.jpg" alt="A deconstructed gilded baroque frame corner" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The Outsider: Gilded Frame</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open The Outsider: Gilded Frame"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-feat="13" data-group="azathoth" data-label="Azathoth" data-title="Azathoth" data-year="2026" data-scope="Interior illustration · Whispers from the Void">
+      <img src="assets/img/thesis-azathoth-800.jpg" srcset="assets/img/thesis-azathoth-800.jpg 848w, assets/img/thesis-azathoth.jpg 1414w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-azathoth.jpg" alt="Pale, finned shapes drifting down a vast dark slope under a starry void, in black and white, dissolving into the white page" width="848" height="1200" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Azathoth</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open Azathoth"></button>
     </article>
-    <article class="card" data-cat="game" data-title="Plasma Revenant" data-year="2025" data-scope="Creature design · Custom trading card" data-gallery="assets/img/plasma-card.jpg" style="view-transition-name:c-plasma-revenant">
-      <img src="assets/img/plasma-revenant-800.jpg" srcset="assets/img/plasma-revenant-800.jpg 900w, assets/img/plasma-revenant.jpg 1600w" sizes="100vw" data-full="assets/img/plasma-revenant.jpg" alt="Plasma Revenant: a spectral creature coiled in blue plasma" style="object-position:50% 14%" fetchpriority="high" decoding="async">
-      <div class="tags"><span class="tag tag-title">Plasma Revenant</span><span class="tags-r"><span class="tag">Game</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open Plasma Revenant"></button>
+    <article class="card" data-cat="publishing" data-group="azathoth-spots" data-title="Azathoth: The Dreamer" data-year="2026" data-scope="Spot illustration · Whispers from the Void">
+      <img src="assets/img/thesis-azathoth-spot-800.jpg" srcset="assets/img/thesis-azathoth-spot-800.jpg 900w, assets/img/thesis-azathoth-spot.jpg 1400w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/thesis-azathoth-spot.jpg" alt="A silhouetted figure whose head dissolves into dark smoke" width="900" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Azathoth: The Dreamer</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Azathoth: The Dreamer"></button>
     </article>
-    <article class="card" data-cat="game" data-title="Character Design Sheet" data-year="2025" data-scope="Creature and character exploration" style="view-transition-name:c-character-design">
-      <img src="assets/img/character-design-800.jpg" srcset="assets/img/character-design-800.jpg 900w, assets/img/character-design.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/character-design.jpg" alt="Sheet of creature and character designs with spiked and finned figures" style="object-position:50% 20%" loading="eager" decoding="async">
-      <div class="tags"><span class="tag tag-title">Character Design Sheet</span><span class="tags-r"><span class="tag">Game</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open Character Design Sheet"></button>
-    </article>
-    <article class="card" data-cat="game" data-title="Graveyard Shift" data-year="2026" data-scope="Modular environment · Maya and Unreal Engine 5" data-gallery="assets/img/graveyard-shift-2.jpg|assets/img/graveyard-shift-3.jpg|assets/img/graveyard-shift-4.jpg" style="view-transition-name:c-graveyard-shift">
-      <img src="assets/img/graveyard-shift-800.jpg" srcset="assets/img/graveyard-shift-800.jpg 900w, assets/img/graveyard-shift.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/graveyard-shift.jpg" alt="Graveyard Shift: a neon diner built into a modular housing unit on a dark alien plain" loading="eager" decoding="async">
-      <div class="tags"><span class="tag tag-title">Graveyard Shift</span><span class="tags-r"><span class="tag">Game</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Graveyard Shift"></button>
-    </article>
-    <article class="card" data-cat="publishing" data-title="The Masque of the Red Death" data-year="2026" data-scope="Wraparound cover · Edgar Allan Poe" data-desc="A wraparound cover for Poe&#x27;s 1842 story. The Red Death takes shape out of the abbey&#x27;s own stone and shadow, and the back cover is the torch lit corridor that led there." style="view-transition-name:c-masque">
-      <img src="assets/img/masque-800.jpg" srcset="assets/img/masque-800.jpg 900w, assets/img/masque.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/masque.jpg" alt="Wraparound book cover for The Masque of the Red Death in deep reds" style="object-position:70% 50%" loading="eager" decoding="async">
+    <article class="card" data-cat="publishing" data-group="covers" data-major="Book covers" data-title="The Masque of the Red Death" data-year="2026" data-scope="Wraparound cover · Edgar Allan Poe" data-desc="A wraparound cover for Poe&#x27;s 1842 story. The Red Death takes shape out of the abbey&#x27;s own stone and shadow, and the back cover is the torch lit corridor that led there.">
+      <img src="assets/img/masque-800.jpg" srcset="assets/img/masque-800.jpg 900w, assets/img/masque.jpg 1500w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/masque.jpg" alt="Wraparound book cover for The Masque of the Red Death in deep reds" width="900" height="623" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The Masque of the Red Death</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open The Masque of the Red Death"></button>
     </article>
-    <article class="card" data-cat="publishing" data-title="The King in Yellow" data-year="2025" data-scope="Wraparound cover · Robert W. Chambers" data-gallery="assets/img/king-interior.jpg" style="view-transition-name:c-king-in-yellow">
-      <img src="assets/img/king-in-yellow-800.jpg" srcset="assets/img/king-in-yellow-800.jpg 900w, assets/img/king-in-yellow.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/king-in-yellow.jpg" alt="Gold and black wraparound cover for The King in Yellow" style="object-position:75% 50%" loading="eager" decoding="async">
+    <article class="card" data-cat="publishing" data-group="covers" data-title="The King in Yellow" data-year="2025" data-scope="Wraparound cover · Robert W. Chambers" data-gallery="assets/img/king-interior.jpg">
+      <img src="assets/img/king-in-yellow-800.jpg" srcset="assets/img/king-in-yellow-800.jpg 900w, assets/img/king-in-yellow.jpg 1500w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/king-in-yellow.jpg" alt="Gold and black wraparound cover for The King in Yellow" width="900" height="622" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The King in Yellow</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
       <button class="hit" type="button" aria-label="Open The King in Yellow"></button>
     </article>
-    <article class="card" data-cat="publishing" data-title="Through the Gates of Yomi" data-year="2025" data-scope="Wraparound cover · Japanese myth" style="view-transition-name:c-yomi">
-      <img src="assets/img/yomi-800.jpg" srcset="assets/img/yomi-800.jpg 900w, assets/img/yomi.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/yomi.jpg" alt="Wraparound cover for Through the Gates of Yomi with two robed figures and crows" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Through the Gates of Yomi</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open Through the Gates of Yomi"></button>
-    </article>
-    <article class="card" data-cat="publishing" data-title="Between Shadow and Light" data-year="2025" data-scope="Full page spread · Vasilisa the Beautiful" data-gallery="assets/img/vasilisa-spot.jpg|assets/img/vasilisa-letter.jpg" style="view-transition-name:c-shadow-and-light">
-      <img src="assets/img/shadow-and-light-800.jpg" srcset="assets/img/shadow-and-light-800.jpg 900w, assets/img/shadow-and-light.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/shadow-and-light.jpg" alt="A pale rider in a twisted forest" loading="eager" decoding="async">
-      <div class="tags"><span class="tag tag-title">Between Shadow and Light</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open Between Shadow and Light"></button>
-    </article>
-    <article class="card" data-cat="publishing" data-title="Potion over Feather and Bones" data-year="2025" data-scope="Full page spread · Baba Yaga" data-gallery="assets/img/babayaga-spot.jpg|assets/img/babayaga-letter.jpg" style="view-transition-name:c-potion">
-      <img src="assets/img/potion-800.jpg" srcset="assets/img/potion-800.jpg 900w, assets/img/potion.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/potion.jpg" alt="Baba Yaga and a raven over a glowing cauldron in violet light" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Potion over Feather and Bones</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open Potion over Feather and Bones"></button>
-    </article>
-    <article class="card" data-cat="publishing" data-title="Tyger I" data-year="2025" data-scope="Interior illustration · William Blake" style="view-transition-name:c-tyger">
-      <img src="assets/img/tyger-800.jpg" srcset="assets/img/tyger-800.jpg 900w, assets/img/tyger.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/tyger.jpg" alt="A flaming tiger beside a white lamb" style="object-position:50% 40%" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Tyger I</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open Tyger I"></button>
-    </article>
-    <article class="card" data-cat="publishing" data-title="Tyger II" data-year="2025" data-scope="Interior illustration · William Blake" style="view-transition-name:c-tyger-2">
-      <img src="assets/img/tyger-2-800.jpg" srcset="assets/img/tyger-2-800.jpg 900w, assets/img/tyger-2.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/tyger-2.jpg" alt="A tiger of fire beneath a spiralling night sky" style="object-position:50% 30%" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Tyger II</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open Tyger II"></button>
-    </article>
-    <article class="card" data-cat="publishing" data-title="The King in Yellow, Interior" data-year="2025" data-scope="Interior illustration · Robert W. Chambers" style="view-transition-name:c-king-interior">
-      <img src="assets/img/king-interior-800.jpg" srcset="assets/img/king-interior-800.jpg 900w, assets/img/king-interior.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/king-interior.jpg" alt="A tattered golden figure emerging from darkness" style="object-position:50% 40%" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">The King in Yellow, Interior</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open The King in Yellow, Interior"></button>
-    </article>
-    <article class="card" data-cat="publishing" data-title="Altar of Time" data-year="2024" data-scope="Wraparound cover" style="view-transition-name:c-altar-of-time">
-      <img src="assets/img/altar-of-time-800.jpg" srcset="assets/img/altar-of-time-800.jpg 900w, assets/img/altar-of-time.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/altar-of-time.jpg" alt="Wraparound cover for Altar of Time with two figures under a gold moon" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-group="covers" data-title="Altar of Time" data-year="2024" data-scope="Wraparound cover">
+      <img src="assets/img/altar-of-time-800.jpg" srcset="assets/img/altar-of-time-800.jpg 900w, assets/img/altar-of-time.jpg 1500w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/altar-of-time.jpg" alt="Wraparound cover for Altar of Time with two figures under a gold moon" width="900" height="622" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Altar of Time</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2024</span></span></div>
       <button class="hit" type="button" aria-label="Open Altar of Time"></button>
     </article>
-    <article class="card" data-cat="publishing" data-title="Alice in Otherland I" data-year="2025" data-scope="Full page spread" style="view-transition-name:c-alice-in-otherland-1">
-      <img src="assets/img/alice-in-otherland-1-800.jpg" srcset="assets/img/alice-in-otherland-1-800.jpg 900w, assets/img/alice-in-otherland-1.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/alice-in-otherland-1.jpg" alt="Alice in a blue kimono beneath cherry blossoms and a red moon" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-group="covers" data-title="Through the Gates of Yomi" data-year="2025" data-scope="Wraparound cover · Japanese myth">
+      <img src="assets/img/yomi-800.jpg" srcset="assets/img/yomi-800.jpg 900w, assets/img/yomi.jpg 1500w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/yomi.jpg" alt="Wraparound cover for Through the Gates of Yomi with two robed figures and crows" width="900" height="649" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Through the Gates of Yomi</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
+      <button class="hit" type="button" aria-label="Open Through the Gates of Yomi"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="spreads" data-major="Story spreads" data-title="Between Shadow and Light" data-year="2025" data-scope="Full page spread · Vasilisa the Beautiful" data-gallery="assets/img/vasilisa-spot.jpg|assets/img/vasilisa-letter.jpg">
+      <img src="assets/img/shadow-and-light-800.jpg" srcset="assets/img/shadow-and-light-800.jpg 900w, assets/img/shadow-and-light.jpg 1500w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/shadow-and-light.jpg" alt="A pale rider in a twisted forest" width="900" height="506" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Between Shadow and Light</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
+      <button class="hit" type="button" aria-label="Open Between Shadow and Light"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="spreads" data-title="Potion over Feather and Bones" data-year="2025" data-scope="Full page spread · Baba Yaga" data-gallery="assets/img/babayaga-spot.jpg|assets/img/babayaga-letter.jpg">
+      <img src="assets/img/potion-800.jpg" srcset="assets/img/potion-800.jpg 900w, assets/img/potion.jpg 1500w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/potion.jpg" alt="Baba Yaga and a raven over a glowing cauldron in violet light" width="900" height="506" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Potion over Feather and Bones</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
+      <button class="hit" type="button" aria-label="Open Potion over Feather and Bones"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="spreads" data-title="Alice in Otherland I" data-year="2025" data-scope="Full page spread">
+      <img src="assets/img/alice-in-otherland-1-800.jpg" srcset="assets/img/alice-in-otherland-1-800.jpg 900w, assets/img/alice-in-otherland-1.jpg 1200w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/alice-in-otherland-1.jpg" alt="Alice in a blue kimono beneath cherry blossoms and a red moon" width="900" height="506" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Alice in Otherland I</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
       <button class="hit" type="button" aria-label="Open Alice in Otherland I"></button>
     </article>
-    <article class="card" data-cat="publishing" data-title="Alice in Otherland II" data-year="2025" data-scope="Full page spread" style="view-transition-name:c-alice-in-otherland-2">
-      <img src="assets/img/alice-in-otherland-2-800.jpg" srcset="assets/img/alice-in-otherland-2-800.jpg 900w, assets/img/alice-in-otherland-2.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/alice-in-otherland-2.jpg" alt="A tea party under a red parasol among falling blossoms" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-group="spreads" data-title="Alice in Otherland II" data-year="2025" data-scope="Full page spread">
+      <img src="assets/img/alice-in-otherland-2-800.jpg" srcset="assets/img/alice-in-otherland-2-800.jpg 900w, assets/img/alice-in-otherland-2.jpg 1200w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/alice-in-otherland-2.jpg" alt="A tea party under a red parasol among falling blossoms" width="900" height="503" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Alice in Otherland II</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
       <button class="hit" type="button" aria-label="Open Alice in Otherland II"></button>
     </article>
-    <article class="card paper" data-cat="publishing" data-title="Dagon Spot Illustrations" data-year="2026" data-scope="Spot illustrations · Whispers from the Void" data-gallery="assets/img/dagon-morphine.jpg|assets/img/dagon-map.jpg" style="view-transition-name:c-dagon-amulet">
-      <img src="assets/img/dagon-amulet-800.jpg" srcset="assets/img/dagon-amulet-800.jpg 900w, assets/img/dagon-amulet.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/dagon-amulet.jpg" alt="An eye carved into a teal stone amulet on a cord" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Dagon Spot Illustrations</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Dagon Spot Illustrations"></button>
+    <article class="card" data-cat="publishing" data-group="interiors" data-major="Interiors and editorial" data-title="Tyger I" data-year="2025" data-scope="Interior illustration · William Blake">
+      <img src="assets/img/tyger-800.jpg" srcset="assets/img/tyger-800.jpg 600w, assets/img/tyger.jpg 867w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/tyger.jpg" alt="A flaming tiger beside a white lamb" width="600" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Tyger I</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
+      <button class="hit" type="button" aria-label="Open Tyger I"></button>
     </article>
-    <article class="card paper" data-cat="publishing" data-title="Erich Zann Spot Illustrations" data-year="2026" data-scope="Spot illustrations · Whispers from the Void" data-gallery="assets/img/zann-viol.jpg|assets/img/zann-manuscripts.jpg|assets/img/zann-candles.jpg" style="view-transition-name:c-zann-spots">
-      <img src="assets/img/zann-spots-800.jpg" srcset="assets/img/zann-spots-800.jpg 900w, assets/img/zann-spots.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/zann-spots.jpg" alt="A viol, torn manuscript pages and melted candles" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Erich Zann Spot Illustrations</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Erich Zann Spot Illustrations"></button>
+    <article class="card" data-cat="publishing" data-group="interiors" data-title="Tyger II" data-year="2025" data-scope="Interior illustration · William Blake">
+      <img src="assets/img/tyger-2-800.jpg" srcset="assets/img/tyger-2-800.jpg 600w, assets/img/tyger-2.jpg 867w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/tyger-2.jpg" alt="A tiger of fire beneath a spiralling night sky" width="600" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Tyger II</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
+      <button class="hit" type="button" aria-label="Open Tyger II"></button>
     </article>
-    <article class="card" data-cat="publishing" data-title="The New Yorker Cover Study" data-year="2024" data-scope="Editorial cover study" style="view-transition-name:c-new-yorker">
-      <img src="assets/img/new-yorker-800.jpg" srcset="assets/img/new-yorker-800.jpg 900w, assets/img/new-yorker.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/new-yorker.jpg" alt="A hand tracing a line on a rain streaked window" loading="lazy" decoding="async">
+    <article class="card" data-cat="publishing" data-group="interiors" data-title="The King in Yellow, Interior" data-year="2025" data-scope="Interior illustration · Robert W. Chambers">
+      <img src="assets/img/king-interior-800.jpg" srcset="assets/img/king-interior-800.jpg 593w, assets/img/king-interior.jpg 857w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/king-interior.jpg" alt="A tattered golden figure emerging from darkness" width="593" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">The King in Yellow, Interior</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2025</span></span></div>
+      <button class="hit" type="button" aria-label="Open The King in Yellow, Interior"></button>
+    </article>
+    <article class="card" data-cat="publishing" data-group="interiors" data-title="The New Yorker Cover Study" data-year="2024" data-scope="Editorial cover study">
+      <img src="assets/img/new-yorker-800.jpg" srcset="assets/img/new-yorker-800.jpg 654w, assets/img/new-yorker.jpg 872w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/new-yorker.jpg" alt="A hand tracing a line on a rain streaked window" width="654" height="900" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">The New Yorker Cover Study</span><span class="tags-r"><span class="tag">Publishing</span><span class="tag">2024</span></span></div>
       <button class="hit" type="button" aria-label="Open The New Yorker Cover Study"></button>
     </article>
-    <article class="card" data-cat="product" data-also="personal" data-title="Bad Blood" data-year="2026" data-scope="Desk mat · Venom and Spider-Man fan art" data-gallery="assets/img/bad-blood-mat.jpg" style="view-transition-name:c-bad-blood">
-      <img src="assets/img/bad-blood-800.jpg" srcset="assets/img/bad-blood-800.jpg 900w, assets/img/bad-blood.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/bad-blood.jpg" alt="Venom looming over Spider-Man clinging to a ruined wall" style="object-position:30% 50%" loading="eager" decoding="async">
-      <div class="tags"><span class="tag tag-title">Bad Blood</span><span class="tags-r"><span class="tag">Fan art</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Bad Blood"></button>
-    </article>
-    <article class="card" data-cat="product" data-title="Sin of Wrath" data-year="2026" data-scope="Skateboard deck" data-gallery="assets/img/sin.jpg" style="view-transition-name:c-sin-board">
-      <img src="assets/img/sin-board-800.jpg" srcset="assets/img/sin-board-800.jpg 900w, assets/img/sin-board.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/sin-board.jpg" alt="Skateboard deck mockup with a horned warrior in violet storm light" loading="eager" decoding="async">
-      <div class="tags"><span class="tag tag-title">Sin of Wrath</span><span class="tags-r"><span class="tag">Product</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Sin of Wrath"></button>
-    </article>
-    <article class="card" data-cat="product" data-title="Virtue of Love" data-year="2026" data-scope="Skateboard deck" data-gallery="assets/img/virtue.jpg" style="view-transition-name:c-virtue-board">
-      <img src="assets/img/virtue-board-800.jpg" srcset="assets/img/virtue-board-800.jpg 900w, assets/img/virtue-board.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/virtue-board.jpg" alt="Skateboard deck mockup with a winged figure in pale blue light" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Virtue of Love</span><span class="tags-r"><span class="tag">Product</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Virtue of Love"></button>
-    </article>
-    <article class="card" data-cat="product" data-also="personal" data-title="Ravager" data-year="2026" data-scope="Desk mat · Horizon fan art" style="view-transition-name:c-ravager">
-      <img src="assets/img/ravager-800.jpg" srcset="assets/img/ravager-800.jpg 900w, assets/img/ravager.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/ravager.jpg" alt="Ravager machine breakdown with labelled weapon and armour callouts" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Ravager</span><span class="tags-r"><span class="tag">Fan art</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Ravager"></button>
-    </article>
-    <article class="card" data-cat="product" data-also="personal" data-title="Slaughterspine" data-year="2026" data-scope="Desk mat · Horizon fan art" style="view-transition-name:c-slaughterspine">
-      <img src="assets/img/slaughterspine-800.jpg" srcset="assets/img/slaughterspine-800.jpg 900w, assets/img/slaughterspine.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/slaughterspine.jpg" alt="Slaughterspine machine breakdown with labelled component callouts" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Slaughterspine</span><span class="tags-r"><span class="tag">Fan art</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Slaughterspine"></button>
-    </article>
-    <article class="card" data-cat="product" data-title="Dracula" data-year="2026" data-scope="Poster concept · Atlanta Ballet" style="view-transition-name:c-dracula">
-      <img src="assets/img/dracula-800.jpg" srcset="assets/img/dracula-800.jpg 900w, assets/img/dracula.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/dracula.jpg" alt="Three ghostly ballerinas in swirling white gowns above a kneeling Dracula in a candlelit gothic hall" style="object-position:50% 40%" loading="eager" decoding="async">
-      <div class="tags"><span class="tag tag-title">Dracula</span><span class="tags-r"><span class="tag">Product</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Dracula"></button>
-    </article>
-    <article class="card" data-cat="product" data-title="Words That Stick" data-year="2026" data-scope="Sticker set" data-gallery="assets/img/stickers-mock.jpg" style="view-transition-name:c-stickers">
-      <img src="assets/img/stickers-800.jpg" srcset="assets/img/stickers-800.jpg 900w, assets/img/stickers.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/stickers.jpg" alt="Game themed stickers: Achievement Unlocked, Respawn and Retry, a sword in a stone" style="object-position:50% 35%" loading="eager" decoding="async">
-      <div class="tags"><span class="tag tag-title">Words That Stick</span><span class="tags-r"><span class="tag">Product</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Words That Stick"></button>
-    </article>
-    <article class="card" data-cat="product" data-title="Prophecy Wine" data-year="2024" data-scope="Wine label" data-gallery="assets/img/wine-label.jpg" style="view-transition-name:c-wine">
-      <img src="assets/img/wine-800.jpg" srcset="assets/img/wine-800.jpg 900w, assets/img/wine.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/wine.jpg" alt="Wine bottle with an illustrated label of a figure in a lightning lit cave" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Prophecy Wine</span><span class="tags-r"><span class="tag">Product</span><span class="tag">2024</span></span></div>
-      <button class="hit" type="button" aria-label="Open Prophecy Wine"></button>
-    </article>
-    <article class="card" data-cat="product" data-title="The Marriage of Figaro" data-year="2025" data-scope="Oil on board · Billboard concept for Atlanta Opera" data-gallery="assets/img/figaro-billboard.jpg|assets/img/figaro-bus.jpg" style="view-transition-name:c-figaro-oil">
-      <img src="assets/img/figaro-oil-800.jpg" srcset="assets/img/figaro-oil-800.jpg 900w, assets/img/figaro-oil.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/figaro-oil.jpg" alt="Oil painting of blue mountains at dusk with a small golden figure in the grass" style="object-position:60% 50%" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">The Marriage of Figaro</span><span class="tags-r"><span class="tag">Product</span><span class="tag">2025</span></span></div>
-      <button class="hit" type="button" aria-label="Open The Marriage of Figaro"></button>
-    </article>
-    <article class="card" data-cat="personal" data-title="Quiet Hours" data-year="2025" data-scope="Personal work" style="view-transition-name:c-quiet-hours">
-      <img src="assets/img/quiet-hours-800.jpg" srcset="assets/img/quiet-hours-800.jpg 900w, assets/img/quiet-hours.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/quiet-hours.jpg" alt="Two figures in a dark room before a blue winter window" style="object-position:50% 62%" loading="eager" decoding="async">
+    <article class="card" data-cat="personal" data-group="personal-portrait" data-title="Quiet Hours" data-year="2025" data-scope="Personal work">
+      <img src="assets/img/quiet-hours-800.jpg" srcset="assets/img/quiet-hours-800.jpg 600w, assets/img/quiet-hours.jpg 867w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/quiet-hours.jpg" alt="Two figures in a dark room before a blue winter window" width="600" height="900" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Quiet Hours</span><span class="tags-r"><span class="tag">Personal</span><span class="tag">2025</span></span></div>
       <button class="hit" type="button" aria-label="Open Quiet Hours"></button>
     </article>
-    <article class="card" data-cat="personal" data-title="Penance" data-year="2026" data-scope="Personal work" style="view-transition-name:c-penance">
-      <img src="assets/img/penance-800.jpg" srcset="assets/img/penance-800.jpg 900w, assets/img/penance.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/penance.jpg" alt="A close up of a blue eye in violet and gold light" style="object-position:50% 45%" loading="eager" decoding="async">
-      <div class="tags"><span class="tag tag-title">Penance</span><span class="tags-r"><span class="tag">Personal</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Penance"></button>
-    </article>
-    <article class="card" data-cat="personal" data-title="Teri Yaad Dehani" data-year="2026" data-scope="Personal work" style="view-transition-name:c-experimental">
-      <img src="assets/img/experimental-800.jpg" srcset="assets/img/experimental-800.jpg 900w, assets/img/experimental.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/experimental.jpg" alt="A ghostly figure among empty chairs in a field of embers" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">Teri Yaad Dehani</span><span class="tags-r"><span class="tag">Personal</span><span class="tag">2026</span></span></div>
-      <button class="hit" type="button" aria-label="Open Teri Yaad Dehani"></button>
-    </article>
-    <article class="card" data-cat="personal" data-title="Ek Ajnabi" data-year="2026" data-scope="Personal work" style="view-transition-name:c-ek-ajnabi">
-      <img src="assets/img/ek-ajnabi-800.jpg" srcset="assets/img/ek-ajnabi-800.jpg 900w, assets/img/ek-ajnabi.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/ek-ajnabi.jpg" alt="Two figures on chairs facing a dark sea at dusk" style="object-position:50% 60%" loading="lazy" decoding="async">
+    <article class="card" data-cat="personal" data-group="personal-portrait" data-title="Ek Ajnabi" data-year="2026" data-scope="Personal work">
+      <img src="assets/img/ek-ajnabi-800.jpg" srcset="assets/img/ek-ajnabi-800.jpg 600w, assets/img/ek-ajnabi.jpg 867w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/ek-ajnabi.jpg" alt="Two figures on chairs facing a dark sea at dusk" width="600" height="900" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Ek Ajnabi</span><span class="tags-r"><span class="tag">Personal</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open Ek Ajnabi"></button>
     </article>
-    <article class="card" data-cat="personal" data-title="Hijr Ki Hawaein" data-year="2026" data-scope="Personal work" style="view-transition-name:c-chair">
-      <img src="assets/img/chair-800.jpg" srcset="assets/img/chair-800.jpg 900w, assets/img/chair.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/chair.jpg" alt="An empty chair in a dark field under a storm" style="object-position:50% 55%" loading="lazy" decoding="async">
+    <article class="card" data-cat="personal" data-group="personal-portrait" data-title="Hijr Ki Hawaein" data-year="2026" data-scope="Personal work">
+      <img src="assets/img/chair-800.jpg" srcset="assets/img/chair-800.jpg 600w, assets/img/chair.jpg 866w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/chair.jpg" alt="An empty chair in a dark field under a storm" width="600" height="900" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Hijr Ki Hawaein</span><span class="tags-r"><span class="tag">Personal</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open Hijr Ki Hawaein"></button>
     </article>
-    <article class="card" data-cat="personal" data-title="Eye Study" data-year="2026" data-scope="Personal work" style="view-transition-name:c-eye-study">
-      <img src="assets/img/eye-study-800.jpg" srcset="assets/img/eye-study-800.jpg 900w, assets/img/eye-study.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/eye-study.jpg" alt="A close up of an eye behind glasses" style="object-position:50% 45%" loading="lazy" decoding="async">
+    <article class="card" data-cat="personal" data-group="personal-portrait" data-title="Eye Study" data-year="2026" data-scope="Personal work">
+      <img src="assets/img/eye-study-800.jpg" srcset="assets/img/eye-study-800.jpg 675w, assets/img/eye-study.jpg 1050w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/eye-study.jpg" alt="A close up of an eye behind glasses" width="675" height="900" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Eye Study</span><span class="tags-r"><span class="tag">Personal</span><span class="tag">2026</span></span></div>
       <button class="hit" type="button" aria-label="Open Eye Study"></button>
     </article>
-    <article class="card" data-cat="personal" data-title="No Goodbyes This Time" data-year="" data-scope="Fan art · Bleach" style="view-transition-name:c-fan-ichigo-orihime">
-      <img src="assets/img/fan-ichigo-orihime-800.jpg" srcset="assets/img/fan-ichigo-orihime-800.jpg 900w, assets/img/fan-ichigo-orihime.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/fan-ichigo-orihime.jpg" alt="Ichigo and Orihime lying head to head in sunlit grass" style="object-position:50% 45%" loading="lazy" decoding="async">
-      <div class="tags"><span class="tag tag-title">No Goodbyes This Time</span><span class="tags-r"><span class="tag">Fan art</span></span></div>
-      <button class="hit" type="button" aria-label="Open No Goodbyes This Time"></button>
-    </article>
-    <article class="card" data-cat="personal" data-title="Full Potential" data-year="" data-scope="Fan art · Bleach" style="view-transition-name:c-fan-getsuga">
-      <img src="assets/img/fan-getsuga-800.jpg" srcset="assets/img/fan-getsuga-800.jpg 900w, assets/img/fan-getsuga.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/fan-getsuga.jpg" alt="Ichigo slashing through a burst of orange light" style="object-position:50% 35%" loading="lazy" decoding="async">
+    <article class="card" data-cat="personal" data-group="personal-portrait" data-title="Full Potential" data-scope="Fan art · Bleach">
+      <img src="assets/img/fan-getsuga-800.jpg" srcset="assets/img/fan-getsuga-800.jpg 636w, assets/img/fan-getsuga.jpg 1131w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/fan-getsuga.jpg" alt="Ichigo slashing through a burst of orange light" width="636" height="900" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Full Potential</span><span class="tags-r"><span class="tag">Fan art</span></span></div>
       <button class="hit" type="button" aria-label="Open Full Potential"></button>
     </article>
-    <article class="card" data-cat="personal" data-title="I Reject" data-year="" data-scope="Fan art" style="view-transition-name:c-fan-red">
-      <img src="assets/img/fan-red-800.jpg" srcset="assets/img/fan-red-800.jpg 900w, assets/img/fan-red.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/fan-red.jpg" alt="A figure with glowing eyes beneath a burning star in a red haze" style="object-position:50% 25%" loading="lazy" decoding="async">
+    <article class="card" data-cat="personal" data-group="personal-portrait" data-title="I Reject" data-scope="Fan art">
+      <img src="assets/img/fan-red-800.jpg" srcset="assets/img/fan-red-800.jpg 636w, assets/img/fan-red.jpg 1131w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/fan-red.jpg" alt="A figure with glowing eyes beneath a burning star in a red haze" width="636" height="900" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">I Reject</span><span class="tags-r"><span class="tag">Fan art</span></span></div>
       <button class="hit" type="button" aria-label="Open I Reject"></button>
     </article>
-    <article class="card" data-cat="personal" data-title="Great Power, Great Responsibility" data-year="" data-scope="Fan art · Marvel" style="view-transition-name:c-fan-spiderman">
-      <img src="assets/img/fan-spiderman-800.jpg" srcset="assets/img/fan-spiderman-800.jpg 900w, assets/img/fan-spiderman.jpg 1600w" sizes="(max-width: 720px) 100vw, 60vw" data-full="assets/img/fan-spiderman.jpg" alt="Spider-Man holding up a car in a grey, ruined city street" style="object-position:50% 55%" loading="lazy" decoding="async">
+    <article class="card" data-cat="personal" data-group="personal-portrait" data-title="Penance" data-year="2026" data-scope="Personal work">
+      <img src="assets/img/penance-800.jpg" srcset="assets/img/penance-800.jpg 802w, assets/img/penance.jpg 1247w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/penance.jpg" alt="A close up of a blue eye in violet and gold light" width="802" height="900" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Penance</span><span class="tags-r"><span class="tag">Personal</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Penance"></button>
+    </article>
+    <article class="card" data-cat="personal" data-group="personal-portrait" data-title="Great Power, Great Responsibility" data-scope="Fan art · Marvel">
+      <img src="assets/img/fan-spiderman-800.jpg" srcset="assets/img/fan-spiderman-800.jpg 769w, assets/img/fan-spiderman.jpg 1158w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/fan-spiderman.jpg" alt="Spider-Man holding up a car in a grey, ruined city street" width="769" height="900" loading="lazy" decoding="async">
       <div class="tags"><span class="tag tag-title">Great Power, Great Responsibility</span><span class="tags-r"><span class="tag">Fan art</span></span></div>
       <button class="hit" type="button" aria-label="Open Great Power, Great Responsibility"></button>
+    </article>
+    <article class="card" data-cat="personal" data-group="personal-wide" data-title="Teri Yaad Dehani" data-year="2026" data-scope="Personal work">
+      <img src="assets/img/experimental-800.jpg" srcset="assets/img/experimental-800.jpg 900w, assets/img/experimental.jpg 1700w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/experimental.jpg" alt="A ghostly figure among empty chairs in a field of embers" width="900" height="678" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Teri Yaad Dehani</span><span class="tags-r"><span class="tag">Personal</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Teri Yaad Dehani"></button>
+    </article>
+    <article class="card" data-cat="personal" data-group="personal-wide" data-title="No Goodbyes This Time" data-scope="Fan art · Bleach">
+      <img src="assets/img/fan-ichigo-orihime-800.jpg" srcset="assets/img/fan-ichigo-orihime-800.jpg 900w, assets/img/fan-ichigo-orihime.jpg 1600w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/fan-ichigo-orihime.jpg" alt="Ichigo and Orihime lying head to head in sunlit grass" width="900" height="559" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">No Goodbyes This Time</span><span class="tags-r"><span class="tag">Fan art</span></span></div>
+      <button class="hit" type="button" aria-label="Open No Goodbyes This Time"></button>
+    </article>
+    <article class="card" data-cat="personal" data-group="personal-wide" data-title="Bad Blood" data-year="2026" data-scope="Desk mat · Venom and Spider-Man fan art" data-gallery="assets/img/bad-blood-mat.jpg">
+      <img src="assets/img/bad-blood-800.jpg" srcset="assets/img/bad-blood-800.jpg 900w, assets/img/bad-blood.jpg 2000w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/bad-blood.jpg" alt="Venom looming over Spider-Man clinging to a ruined wall" width="900" height="344" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Bad Blood</span><span class="tags-r"><span class="tag">Fan art</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Bad Blood"></button>
+    </article>
+    <article class="card" data-cat="personal" data-group="personal-wide" data-title="Ravager" data-year="2026" data-scope="Desk mat · Horizon fan art">
+      <img src="assets/img/ravager-800.jpg" srcset="assets/img/ravager-800.jpg 900w, assets/img/ravager.jpg 1600w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/ravager.jpg" alt="Ravager machine breakdown with labelled weapon and armour callouts" width="900" height="428" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Ravager</span><span class="tags-r"><span class="tag">Fan art</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Ravager"></button>
+    </article>
+    <article class="card" data-cat="personal" data-group="personal-wide" data-title="Slaughterspine" data-year="2026" data-scope="Desk mat · Horizon fan art">
+      <img src="assets/img/slaughterspine-800.jpg" srcset="assets/img/slaughterspine-800.jpg 900w, assets/img/slaughterspine.jpg 1600w" sizes="(max-width: 600px) 50vw, 33vw" data-full="assets/img/slaughterspine.jpg" alt="Slaughterspine machine breakdown with labelled component callouts" width="900" height="428" loading="lazy" decoding="async">
+      <div class="tags"><span class="tag tag-title">Slaughterspine</span><span class="tags-r"><span class="tag">Fan art</span><span class="tag">2026</span></span></div>
+      <button class="hit" type="button" aria-label="Open Slaughterspine"></button>
     </article>
   </div>
   <div class="after-grid"><button class="btn btn-ink" type="button" id="all-works">All works <span class="arr" aria-hidden="true">→</span></button></div>
@@ -440,6 +444,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/main.js?v=20261212-2" defer></script>
+<script src="assets/js/main.js?v=20261212-3" defer></script>
 </body>
 </html>
