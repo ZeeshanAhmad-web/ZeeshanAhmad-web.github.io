@@ -277,7 +277,10 @@
   $('#v-prev').addEventListener('click', () => show(idx - 1));
   $('#v-next').addEventListener('click', () => show(idx + 1));
   $('#v-zoom-close').addEventListener('click', closeZoom);
-  zoom.addEventListener('click', e => { if (e.target === zoom) closeZoom(); });
+  zoom.addEventListener('click', e => {
+    const r = zimg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeZoom();
+  });
   dlg.addEventListener('cancel', e => { e.preventDefault(); if (!zoom.hidden) closeZoom(); else closeViewer(); });
   dlg.addEventListener('close', () => document.documentElement.classList.remove('locked'));
   dlg.addEventListener('keydown', e => {
@@ -286,6 +289,18 @@
     if (e.key === 'ArrowLeft') show(idx - 1);
   });
   (small.addEventListener ? small.addEventListener.bind(small, 'change') : small.addListener.bind(small))(() => { if (dlg.open) { const y = dlg.scrollTop; show(idx); dlg.scrollTop = y; } });
+
+  /* ---- image protection ----
+     Blocks the everyday ways of saving artwork: right-click / long-press "Save image",
+     dragging an image to the desktop, and Ctrl/Cmd+S. (CSS also stops the iPhone
+     long-press menu and hides images when printing.) It is a deterrent: screenshots
+     and browser developer tools cannot be blocked by any website. */
+  const guarded = t => t && t.closest && t.closest('img, .card, .v-fig, .x-item, .v-zoom');
+  document.addEventListener('contextmenu', e => { if (guarded(e.target)) e.preventDefault(); });
+  document.addEventListener('dragstart', e => { if (guarded(e.target)) e.preventDefault(); });
+  document.addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && (e.key === 's' || e.key === 'S')) e.preventDefault();
+  });
 
   /* ---- copy email ---- */
   const copyBtn = $('#copy');

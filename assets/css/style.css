@@ -352,3 +352,11 @@ dialog.viewer[open],dialog.viewer.closing{animation:none}
 #v-zoom-close:hover{background:#fff;color:#000}
 @media (max-width:720px){ .v-bar button{min-height:44px} }
 .v-bar button:focus:not(:focus-visible){outline:none}
+
+/* ---- image protection (deterrent) ----
+   No dragging images out, no long-press "Save image" menu on phones, no selecting,
+   and images are left out if someone prints the page. Works with the block in main.js. */
+img{-webkit-user-drag:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.card,.v-fig,.x-item,.v-zoom{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.card img,.v-fig img,.x-item img,.v-zoom img{pointer-events:none}
+@media print{img{display:none !important}}
