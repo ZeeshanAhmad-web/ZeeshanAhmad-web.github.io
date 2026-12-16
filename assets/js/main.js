@@ -120,6 +120,17 @@
   layout('all');
   const start = fromHash((location.hash || '').slice(1));
   if (start) setFilter(start, { instant: true, scroll: false });
+  /* a link to a section further down (zeeshanahmad.art/commissions lands as /#commissions) jumps there
+     again once the rows above it are built and the page has loaded, unless the visitor has scrolled */
+  const landId = (location.hash || '').slice(1);
+  const landEl = landId && !fromHash(landId) && !landId.startsWith('work/') && document.getElementById(landId);
+  if (landEl) {
+    let moved = false;
+    ['wheel', 'touchstart', 'keydown'].forEach(t => addEventListener(t, () => { moved = true; }, { once: true, passive: true }));
+    const land = () => { if (!moved) landEl.scrollIntoView({ block: 'start', behavior: 'instant' }); };
+    land();
+    addEventListener('load', land, { once: true });
+  }
   addEventListener('hashchange', () => {
     const cat = fromHash((location.hash || '').slice(1));
     if (cat && cat !== current) setFilter(cat);
@@ -263,15 +274,89 @@
     section('Mockups and more from this project', items.filter(x => x.kind === 'm'));
     section('Process', items.filter(x => x.kind === 'p'));
     dlg.scrollTop = 0;
+    document.title = d.title + ' · Zeeshan Ahmad';
+    linkBtn.textContent = 'Copy link';
+    if (dlg.open) setURL(c, 'replace');
   }
-  function openViewer(card) {
+
+  /* ---- a link for every piece ----
+     Opening a piece puts its own address in the browser bar (zeeshanahmad.art/work/<data-slug>)
+     so it can be copied and shared, and the browser's back button closes it again.
+     work/<slug>.html is a small page per piece: it gives the shared link that piece's
+     image as its preview, then opens the piece here (via #work/<slug>). */
+  const bySlug = new Map(cards.map(c => [c.dataset.slug, c]));
+  const siteTitle = document.title;
+  const onFile = location.protocol === 'file:';
+  const isPiece = st => !!(st && st.za === 'piece');
+  const homeURL = () => (hashFor[current] ? '/#' + hashFor[current] : '/');
+  let pushedHere = false;
+  function setURL(c, mode) {
+    if (onFile) return;
+    try {
+      if (mode === 'push') { history.pushState({ za: 'piece', slug: c.dataset.slug }, '', '/work/' + c.dataset.slug); pushedHere = true; }
+      else if (isPiece(history.state)) history.replaceState({ za: 'piece', slug: c.dataset.slug }, '', '/work/' + c.dataset.slug);
+    } catch (err) {}
+  }
+  function openViewer(card, push = true) {
     order = listFor(current);
+    if (!order.includes(card)) order = listFor('everything');
     show(order.indexOf(card));
-    dlg.showModal();
+    if (!dlg.open) dlg.showModal();
     dlg.scrollTop = 0;
     document.documentElement.classList.add('locked');
+    if (push) setURL(card, 'push');
   }
-  function closeViewer() { closeZoom(); if (dlg.open) dlg.close(); }
+  function finishClose() { closeZoom(); if (dlg.open) dlg.close(); document.title = siteTitle; }
+  function closeViewer() {
+    if (pushedHere && isPiece(history.state)) { history.back(); return; } /* popstate below finishes */
+    finishClose();
+    try { if (isPiece(history.state)) history.replaceState(null, '', homeURL()); } catch (err) {}
+  }
+  addEventListener('popstate', e => {
+    const c = isPiece(e.state) && bySlug.get(e.state.slug);
+    if (c) openViewer(c, false);
+    else if (dlg.open) finishClose();
+  });
+  const fromWorkHash = () => { const m = /^#work\/([\w-]+)/.exec(location.hash); return m ? bySlug.get(m[1]) : null; };
+  function openFromHash() {
+    const c = fromWorkHash();
+    if (!c) { if (/^#work\//.test(location.hash)) try { history.replaceState(null, '', '/'); } catch (err) {} return; }
+    if (dlg.open) finishClose();
+    setFilter(c.dataset.feat ? 'all' : c.dataset.cat, { scroll: false });
+    openViewer(c, true);
+    $('#v-title').focus({ preventScroll: true }); /* arriving from a link: no focus ring on Back */
+  }
+
+  /* links that open a piece's page in place (the premade covers on the Commissions list) */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-open]');
+    const c = a && bySlug.get(a.dataset.open);
+    if (!c) return;
+    e.preventDefault();
+    openViewer(c, true);
+  });
+
+  const linkBtn = $('#v-copy');
+  linkBtn.addEventListener('click', () => {
+    const c = order[idx];
+    const url = onFile ? location.href : location.origin + '/work/' + c.dataset.slug;
+    const done = msg => {
+      linkBtn.textContent = msg;
+      clearTimeout(linkBtn.t);
+      linkBtn.t = setTimeout(() => { linkBtn.textContent = 'Copy link'; }, 2200);
+    };
+    const fallback = () => {
+      const t = document.createElement('textarea');
+      t.value = url; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      dlg.appendChild(t); t.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch (err) {}
+      t.remove();
+      done(ok ? 'Link copied' : 'Copy from the address bar');
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(() => done('Link copied'), fallback);
+    else fallback();
+  });
   cards.forEach(c => $('.hit', c).addEventListener('click', () => openViewer(c)));
   $('#v-close').addEventListener('click', closeViewer);
   $('#v-prev').addEventListener('click', () => show(idx - 1));
@@ -290,12 +375,16 @@
   });
   (small.addEventListener ? small.addEventListener.bind(small, 'change') : small.addListener.bind(small))(() => { if (dlg.open) { const y = dlg.scrollTop; show(idx); dlg.scrollTop = y; } });
 
+  /* arriving from a piece link (zeeshanahmad.art/work/<slug> lands here as #work/<slug>) */
+  openFromHash();
+  addEventListener('hashchange', openFromHash);
+
   /* ---- image protection ----
      Blocks the everyday ways of saving artwork: right-click / long-press "Save image",
      dragging an image to the desktop, and Ctrl/Cmd+S. (CSS also stops the iPhone
      long-press menu and hides images when printing.) It is a deterrent: screenshots
      and browser developer tools cannot be blocked by any website. */
-  const guarded = t => t && t.closest && t.closest('img, .card, .v-fig, .x-item, .v-zoom');
+  const guarded = t => t && t.closest && t.closest('img, .card, .v-fig, .x-item, .v-zoom, .pm-img');
   document.addEventListener('contextmenu', e => { if (guarded(e.target)) e.preventDefault(); });
   document.addEventListener('dragstart', e => { if (guarded(e.target)) e.preventDefault(); });
   document.addEventListener('keydown', e => {
